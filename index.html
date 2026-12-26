@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="pillowfort:mobile-ready" content="any">
+  <title>Ludo Royal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <div id="board-wrap">
+        <canvas id="board-canvas" aria-label="Ludo game board"></canvas>
+      </div>
+
+      <aside id="hud-panel" aria-label="Game controls">
+        <div class="hud-header">
+          <span class="hud-brand">LUDO ROYAL</span>
+          <div class="hud-actions">
+            <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+              <span id="mute-icon"></span>
+            </button>
+            <button id="btn-menu" class="icon-btn" type="button" aria-label="Game setup" title="New game">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="players-list" class="players-list"></div>
+
+        <div id="dice-dock" class="dice-dock">
+          <div class="turn-banner">
+            <span id="turn-dot" class="turn-dot"></span>
+            <div class="turn-copy">
+              <div id="turn-title" class="turn-title">Red's Turn</div>
+              <div id="turn-hint" class="turn-hint">Tap dice to roll</div>
+            </div>
+          </div>
+
+          <div class="dice-stage">
+            <button id="dice-btn" class="dice-btn" type="button" aria-label="Roll dice">
+              <div id="dice-cube" class="dice-cube" data-face="6">
+                <div class="face face-1"><span class="pip p5"></span></div>
+                <div class="face face-2"><span class="pip p1"></span><span class="pip p9"></span></div>
+                <div class="face face-3"><span class="pip p1"></span><span class="pip p5"></span><span class="pip p9"></span></div>
+                <div class="face face-4"><span class="pip p1"></span><span class="pip p3"></span><span class="pip p7"></span><span class="pip p9"></span></div>
+                <div class="face face-5"><span class="pip p1"></span><span class="pip p3"></span><span class="pip p5"></span><span class="pip p7"></span><span class="pip p9"></span></div>
+                <div class="face face-6"><span class="pip p1"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p9"></span></div>
+              </div>
+              <div class="dice-shadow"></div>
+            </button>
+            <button id="roll-cta" class="primary-btn roll-cta" type="button">ROLL DICE</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Title / Setup Overlay -->
+    <div id="title-overlay" class="overlay">
+      <div class="modal-card setup-card">
+        <div class="logo-emblem">
+          <span class="emblem-pip red"></span>
+          <span class="emblem-pip green"></span>
+          <span class="emblem-pip yellow"></span>
+          <span class="emblem-pip blue"></span>
+        </div>
+        <h1 class="game-title">LUDO ROYAL</h1>
+        <p class="game-subtitle">Classic tabletop strategy, modern polish</p>
+
+        <div class="setup-section">
+          <div class="section-label">Game Mode</div>
+          <div class="segmented" role="group" aria-label="Game mode">
+            <button id="mode-ai" class="seg-btn active" type="button" data-mode="ai">Play vs AI</button>
+            <button id="mode-local" class="seg-btn" type="button" data-mode="local">Local Pass &amp; Play</button>
+          </div>
+        </div>
+
+        <div id="color-picker-section" class="setup-section">
+          <div class="section-label">Choose Your Color</div>
+          <div class="color-grid" role="group" aria-label="Player color">
+            <button class="color-chip active" type="button" data-color="0">
+              <span class="swatch red"></span><span>Red</span>
+            </button>
+            <button class="color-chip" type="button" data-color="1">
+              <span class="swatch green"></span><span>Green</span>
+            </button>
+            <button class="color-chip" type="button" data-color="2">
+              <span class="swatch yellow"></span><span>Yellow</span>
+            </button>
+            <button class="color-chip" type="button" data-color="3">
+              <span class="swatch blue"></span><span>Blue</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="player-count-section" class="setup-section hidden">
+          <div class="section-label">Number of Players</div>
+          <div class="segmented" role="group" aria-label="Number of players">
+            <button class="seg-btn" type="button" data-count="2">2 Players</button>
+            <button class="seg-btn" type="button" data-count="3">3 Players</button>
+            <button class="seg-btn active" type="button" data-count="4">4 Players</button>
+          </div>
+        </div>
+
+        <button id="btn-start" class="primary-btn start-btn" type="button">START MATCH</button>
+      </div>
+    </div>
+
+    <!-- Victory Overlay -->
+    <div id="win-overlay" class="overlay hidden">
+      <div class="modal-card win-card">
+        <div id="win-crown" class="win-crown">👑</div>
+        <h2 id="win-title" class="win-title">Red Wins!</h2>
+        <p id="win-subtitle" class="win-subtitle">All 4 tokens reached home</p>
+        <div id="win-stats" class="win-stats"></div>
+        <div class="win-actions">
+          <button id="btn-play-again" class="primary-btn" type="button">PLAY AGAIN</button>
+          <button id="btn-back-menu" class="secondary-btn" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="board.js"></script>
+  <script src="rules.js"></script>
+  <script src="audio.js"></script>
+  <script src="renderer.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
